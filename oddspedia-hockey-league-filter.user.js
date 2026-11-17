@@ -37,6 +37,7 @@
 
   const HIDDEN = "data-oddspedia-league-filter-hidden";
   const EXPAND_INTERVAL_MS = 750;
+  const EXPAND_DURATION_MS = 60_000;
 
   const style = document.createElement("style");
   style.textContent = `[${HIDDEN}]{display:none !important;}`;
@@ -96,5 +97,6 @@
     childList: true,
     subtree: true,
   });
-  setInterval(expandFullList, EXPAND_INTERVAL_MS);
+  const expandInterval = setInterval(expandFullList, EXPAND_INTERVAL_MS);
+  setTimeout(() => clearInterval(expandInterval), EXPAND_DURATION_MS);
 })();
