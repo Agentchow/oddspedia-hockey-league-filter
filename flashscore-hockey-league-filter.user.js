@@ -49,12 +49,27 @@
     "world iihf world championship",
   ]);
 
-  const LIST_PATH_RE = /^\/hockey\/(?:(?:live|odds|finished|scheduled)\/)?$/i;
+  const LIST_SEGMENT_RE =
+    /^(?:live|odds|finished|scheduled|all|today|yesterday|tomorrow|day[+-]\d+|\d{4}-\d{2}-\d{2})$/i;
   const HIDDEN = "data-flashscore-league-filter-hidden";
+  const STYLE_ID = "flashscore-hockey-league-filter-style";
 
-  const style = document.createElement("style");
-  style.textContent = `[${HIDDEN}]{display:none !important;}`;
-  document.documentElement.appendChild(style);
+  function ensureStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = `html body [${HIDDEN}],[${HIDDEN}]{display:none !important;}`;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function isHockeyListPage() {
+    const segments = location.pathname
+      .toLowerCase()
+      .split("/")
+      .filter(Boolean);
+    if (segments[0] !== "hockey") return false;
+    return segments.slice(1).every((seg) => LIST_SEGMENT_RE.test(seg));
+  }
 
   function normalizePath(href) {
     if (!href) return "";
@@ -96,23 +111,23 @@
   }
 
   function filterCompetitions() {
-    if (!LIST_PATH_RE.test(location.pathname)) {
+    ensureStyle();
+    if (!isHockeyListPage()) {
       clearHidden();
       return;
     }
 
-    for (const container of document.querySelectorAll(".sportName.hockey")) {
-      let hideCurrent = false;
-      for (const el of container.children) {
-        if (el.classList.contains("headerLeague__wrapper")) {
-          hideCurrent = !isAllowedHeader(el);
-        }
-        if (hideCurrent) {
+    for (const header of document.querySelectorAll(".headerLeague__wrapper")) {
+      const hide = !isAllowedHeader(header);
+      let el = header;
+      do {
+        if (hide) {
           el.setAttribute(HIDDEN, "");
         } else {
           el.removeAttribute(HIDDEN);
         }
-      }
+        el = el.nextElementSibling;
+      } while (el && !el.classList.contains("headerLeague__wrapper"));
     }
   }
 
@@ -126,10 +141,23 @@
     });
   }
 
+  for (const method of ["pushState", "replaceState"]) {
+    const original = history[method];
+    history[method] = function (...args) {
+      const result = original.apply(this, args);
+      schedule();
+      return result;
+    };
+  }
+
   filterCompetitions();
   new MutationObserver(schedule).observe(document.documentElement, {
     childList: true,
     subtree: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ["href"],
   });
   window.addEventListener("popstate", schedule);
+  window.addEventListener("hashchange", schedule);
 })();
