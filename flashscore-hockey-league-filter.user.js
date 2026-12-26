@@ -25,8 +25,14 @@
     "/hockey/czechia/extraliga/",
     "/hockey/switzerland/national-league/",
     "/hockey/poland/polish-hockey-league/",
+    "/hockey/france/ligue-magnus/",
     "/hockey/europe/champions-league/",
     "/hockey/world/world-championship/",
+    // IIHF World Junior Championship: "WJC" on flashscoreusa.com and
+    // "WCH U20" on flashscore.com. The lower divisions, such as
+    // /hockey/world/wch-u20-ia/, are separate competitions and stay hidden.
+    "/hockey/world/wjc/",
+    "/hockey/world/wch-u20/",
   ]);
 
   const ALLOWED_HEADERS = new Set([
@@ -43,10 +49,13 @@
     "switzerland nla",
     "poland polish hockey league",
     "poland ekstraliga",
+    "france ligue magnus",
     "europe champions league",
     "europe champions hockey league",
     "world world championship",
     "world iihf world championship",
+    "world wjc",
+    "world wch u20",
   ]);
 
   const LIST_SEGMENT_RE =

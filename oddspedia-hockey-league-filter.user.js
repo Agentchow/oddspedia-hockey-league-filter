@@ -31,7 +31,11 @@
     "europe chl",
     "world world championship",
     "world iihf world championship",
+    // IIHF World Junior Championship. The lower divisions, such as
+    // "WCH U20 IIA", are separate competitions and stay hidden.
+    "world wch u20",
     "poland ekstraliga",
+    "france ligue magnus",
     "usa ncaa",
   ]);
 
@@ -45,7 +49,10 @@
 
   function normalizedHeader(header) {
     return (header.textContent || "")
-      .replace(/\s*-\s*Round\s+\d+\s*$/i, "")
+      .replace(
+        /\s*-\s*(?:Round\s+\d+|Quarterfinal|Semifinal|3rd\s+Place\s+Final|Final)\s*$/i,
+        ""
+      )
       .replace(/\s*-\s*play[\s-]?offs\s*$/i, "")
       .replace(/\s+play[\s-]?offs\s*$/i, "")
       .replace(/\s*\/\s*/g, " ")

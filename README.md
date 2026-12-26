@@ -28,7 +28,10 @@ for up to one minute to expand the full list.
 - Swiss NLA / National League
 - Champions Hockey League
 - IIHF World Championship
+- IIHF World Junior Championship (WCH U20 on Oddspedia and flashscore.com,
+  WJC on flashscoreusa.com)
 - Poland Ekstraliga (Polish Hockey League on Flashscore)
+- Ligue Magnus
 - NCAA
 
 The allowlists (`ALLOWED_HEADERS` on Oddspedia; `ALLOWED_PATHS` and
